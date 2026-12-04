@@ -3,97 +3,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Storytelling Lagu Dolanan</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Developer Dashboard - Future UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #06080f;
+            --bg-gradient: radial-gradient(circle at top right, #1a0b2e, #06080f, #051b24);
+            --card-bg: rgba(20, 25, 40, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --primary-glow: rgba(139, 92, 246, 0.4);
+            --accent: #06b6d4;
+            --danger: #ef4444;
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-base); background-image: var(--bg-gradient); color: var(--text-main); line-height: 1.6; padding: 2rem 1rem; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { margin-bottom: 3rem; text-align: center; animation: fadeInDown 0.8s ease; }
+        header h1 { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #a78bfa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .grid-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 950px) { .grid-layout { grid-template-columns: 380px 1fr; } }
+
+        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-2px); }
+        .card h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; }
+
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; }
+        
+        input[type="text"], textarea, select { width: 100%; padding: 1rem; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; font-family: inherit; font-size: 0.95rem; color: var(--text-main); transition: all 0.3s; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); background: rgba(0, 0, 0, 0.4); }
+        select option { background: #1e1e2f; color: white; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem; font-size: 0.95rem; font-weight: 600; border-radius: 12px; border: none; cursor: pointer; gap: 0.5rem; font-family: inherit; transition: all 0.3s; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-block { width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 15px var(--primary-glow); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn-danger { background: rgba(239, 68, 68, 0.1); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: white; }
+        .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+        .btn-sm { padding: 0.5rem 1rem; font-size: 0.8rem; }
+
+        .recorder-box { background: rgba(0, 0, 0, 0.2); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+        .recorder-actions { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem; }
+        .status-text { font-size: 0.85rem; color: var(--accent); margin-top: 1rem; min-height: 1.25rem; }
+
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        .recording-active { background: var(--danger) !important; color: white !important; animation: pulse-glow 1.5s infinite; }
+
+        .table-responsive { overflow-x: auto; border-radius: 16px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+        th { background: rgba(255, 255, 255, 0.03); color: var(--text-muted); font-weight: 600; padding: 1rem; text-transform: uppercase; font-size: 0.75rem; border-bottom: 1px solid var(--card-border); }
+        td { padding: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: middle; color: #cbd5e1; }
+        tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+        /* Badge Desain untuk Refleksi */
+        .badge-refleksi { background: rgba(6, 182, 212, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(6, 182, 212, 0.3); display: inline-block; white-space: nowrap; }
+        .badge-empty { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border-color: rgba(255, 255, 255, 0.1); }
+
+        /* Modal Audio */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-content { background: rgba(20, 25, 40, 0.9); border: 1px solid var(--card-border); padding: 2rem; border-radius: 24px; width: 90%; max-width: 500px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .close-btn { font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); transition: color 0.2s; }
+        .close-btn:hover { color: var(--danger); }
+        .modal-body iframe { width: 100%; height: 100px; border: none; border-radius: 12px; background: #000; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
-    <div id="app-container">
-        <!-- PAGE 1 -->
-        <section class="page active" id="page-1">
-            <div class="card welcome-card">
-                <h1>Digital Storytelling Lagu Dolanan</h1>
-                <p>"Mengenali budaya, memahami cerita, dan belajar nilai kehidupan."</p>
-                <button class="btn-primary" onclick="nextPage(2)">Mulai Belajar ▶</button>
-            </div>
-        </section>
-        <!-- PAGE 2 -->
-        <section class="page" id="page-2">
-            <h2>Pilih Salah Satu Cerita:</h2>
-            <div class="song-grid">
-                <div class="song-card" onclick="selectSong('Jublak-Jublak Suweng')"><div class="img-placeholder bg-jublak">🎵</div><h3>Jublak-Jublak Suweng</h3></div>
-                <div class="song-card" onclick="selectSong('Menthok-Menthok')"><div class="img-placeholder bg-menthok">🦆</div><h3>Menthok-Menthok</h3></div>
-                <div class="song-card" onclick="selectSong('Gundul-Gundul Pacul')"><div class="img-placeholder bg-gundul">🌾</div><h3>Gundul-Gundul Pacul</h3></div>
-            </div>
-        </section>
-        <!-- PAGE 3 -->
-        <section class="page" id="page-3">
-            <h2>Video Storytelling</h2>
-            <div class="video-container">
-                <video controls poster="https://via.placeholder.com/600x400?text=Video"><source src="video-dummy.mp4" type="video/mp4"></video>
-            </div>
-            <button class="btn-primary" onclick="nextPage(4)">Lanjut ▶</button>
-        </section>
-        <!-- PAGE 4 -->
-        <section class="page" id="page-4">
-            <h2 id="song-title-display">Jublak-Jublak Suweng</h2>
-            <div class="audio-player-card"><div class="music-icon">🎵</div><audio controls><source src="audio-dummy.mp3" type="audio/mpeg"></audio></div>
-            <button class="btn-primary" onclick="nextPage(5)">Lanjut ▶</button>
-        </section>
-        <!-- PAGE 5 -->
-        <section class="page" id="page-5">
-            <h2>Cerita di Balik Lagu</h2>
-            <div class="story-text"><p>Permainan Jublak-Jublak Suweng mengajarkan kebersamaan, kerja sama, dan menjaga warisan budaya.</p></div>
-            <button class="btn-primary" onclick="nextPage(6)">Lanjut ▶</button>
-        </section>
-        <!-- PAGE 6 -->
-        <section class="page" id="page-6">
-            <h2>Ceritakan Kembali</h2>
-            <p>Menurutmu, cerita dalam video tadi adalah...</p>
+
+<div class="container">
+    <header>
+        <h1>⚡ Dev Dashboard</h1>
+        <p>Panel Pengujian Database, Audio, & Refleksi</p>
+    </header>
+
+    <div class="grid-layout">
+        <!-- KIRI: INPUT & RECORDER -->
+        <div class="card">
+            <h2>🎙️ Rekam & Kirim</h2>
             <div class="form-group">
-                <input type="text" id="input-nama" placeholder="Nama Lengkap Anda" required>
-                <textarea id="input-teks" placeholder="Tulis ceritamu di sini..." rows="4" required></textarea>
+                <label>Nama Siswa</label>
+                <input type="text" id="nama" value="Test Siswa" placeholder="Masukkan nama">
             </div>
-            <div class="record-section">
-                <div class="mic-icon">🎙️</div>
-                <p id="status-rekam">Tekan tombol untuk merekam suara</p>
-                <div class="record-buttons">
-                    <button id="btn-record" class="btn-record" onclick="startRecording()">🔴 Mulai Rekam</button>
-                    <button id="btn-stop" class="btn-stop" onclick="stopRecording()" disabled>⏹️ Berhenti</button>
+            <div class="form-group">
+                <label>Judul Lagu</label>
+                <input type="text" id="judul" value="Jublak-Jublak Suweng" placeholder="Judul lagu">
+            </div>
+            <div class="form-group">
+                <label>Teks Cerita</label>
+                <textarea id="teks" rows="3" placeholder="Tulis cerita di sini...">Ini adalah teks uji coba.</textarea>
+            </div>
+            
+            <!-- FITUR PILIHAN REFLEKSI -->
+            <div class="form-group">
+                <label>Pilihan Refleksi (Emoji)</label>
+                <select id="refleksi">
+                    <option value="-">- Belum Memilih -</option>
+                    <option value="Sangat Suka">😄 Sangat Suka</option>
+                    <option value="Suka">🙂 Suka</option>
+                    <option value="Cukup Suka">😐 Cukup Suka</option>
+                    <option value="Belum Suka">🙁 Belum Suka</option>
+                </select>
+            </div>
+
+            <div class="recorder-box">
+                <div class="recorder-actions">
+                    <button id="btnRecord" class="btn btn-danger" onclick="startRecording()"><span>🔴</span> Rekam</button>
+                    <button id="btnStop" class="btn btn-secondary" onclick="stopRecording()" disabled><span>⏹️</span> Stop</button>
                 </div>
-                <audio id="audio-player" controls style="display: none; width: 100%; margin-top: 10px;"></audio>
+                <audio id="audioPlayback" controls style="display:none; width: 100%; margin-top: 10px; filter: invert(1);"></audio>
+                <div id="statusCreate" class="status-text">Sistem siap merekam.</div>
             </div>
-            <button id="btn-kirim" class="btn-primary" onclick="kirimData()">✈️ Kirim Cerita</button>
-        </section>
-        <!-- PAGE 7 -->
-        <section class="page" id="page-7">
-            <h2>Pertanyaan Reflektif</h2>
-            <p>Menurutmu, judul lagu apa yang paling sesuai?</p>
-            <div class="reflection-options">
-                <button class="btn-option" onclick="nextPage(8)">Jublak-Jublak Suweng</button>
-                <button class="btn-option" onclick="nextPage(8)">Menthok-Menthok</button>
-                <button class="btn-option" onclick="nextPage(8)">Gundul-Gundul Pacul</button>
+
+            <button onclick="kirimData()" class="btn btn-primary btn-block" style="margin-top: auto;">🚀 Kirim Data ke Database</button>
+        </div>
+
+        <!-- KANAN: DATABASE TABLE -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="margin-bottom: 0;">📊 Database Siswa</h2>
+                <button onclick="ambilData()" class="btn btn-secondary btn-sm">🔄 Refresh Data</button>
             </div>
-            <button class="btn-secondary" onclick="nextPage(8)">Lihat Penjelasan ▼</button>
-        </section>
-        <!-- PAGE 8 -->
-        <section class="page" id="page-8">
-            <h2>Apakah kamu menyukai kegiatan ini?</h2>
-            <div class="emoji-grid">
-                <div class="emoji-item" onclick="simpanRefleksi('Sangat Suka')"><span>😄</span><p>Sangat Suka</p></div>
-                <div class="emoji-item" onclick="simpanRefleksi('Suka')"><span>🙂</span><p>Suka</p></div>
-                <div class="emoji-item" onclick="simpanRefleksi('Cukup Suka')"><span>😐</span><p>Cukup Suka</p></div>
-                <div class="emoji-item" onclick="simpanRefleksi('Belum Suka')"><span>🙁</span><p>Belum Suka</p></div>
+            <div id="statusRead" class="status-text" style="margin-bottom: 1rem;"></div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Siswa</th>
+                            <th>Cerita</th>
+                            <th>Refleksi</th>
+                            <th>Audio</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelData">
+                        <tr><td colspan="6" style="text-align:center; padding: 3rem; color: var(--text-muted);">Menunggu koneksi data...</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </section>
-        <!-- FINISH -->
-        <section class="page" id="page-finish">
-            <div class="card welcome-card">
-                <h1>🚩 Selesai!</h1>
-                <p>Terima kasih sudah belajar bersama kami!</p>
-                <button class="btn-primary" onclick="nextPage(1)">Kembali ke Awal</button>
-            </div>
-        </section>
+        </div>
     </div>
-    <script src="script.js"></script>
+</div>
+
+<!-- MODAL POPUP AUDIO -->
+<div id="audioModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Audio Siswa</h3>
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">*Streaming aman via Google Drive.</p>
+            <iframe id="audioIframe" src="" allow="autoplay"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // KONFIGURASI (PASTIKAN URL & KEY BENAR)
+    // ==========================================
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp60rkEUVX94GTizBLXBWS_odCC0YFit3ZXj7x9T16fIzTVJ3iIxNd7e3O3wFgqOQPzg/exec'; 
+    const API_KEY = 'unikama2026';
+
+    // --- LOGIKA REKAM ---
+    let mediaRecorder; let audioChunks = []; let recordedBlob = null;
+    const btnRecord = document.getElementById('btnRecord');
+    const btnStop = document.getElementById('btnStop');
+    const audioPlayback = document.getElementById('audioPlayback');
+    const statusCreate = document.getElementById('statusCreate');
+
+    async function startRecording() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+            mediaRecorder.onstop = () => {
+                recordedBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                audioPlayback.src = URL.createObjectURL(recordedBlob);
+                audioPlayback.style.display = 'block';
+                statusCreate.innerText = '✅ Rekaman selesai. Siap dikirim.';
+                statusCreate.style.color = 'var(--success)';
+            };
+            mediaRecorder.start();
+            btnRecord.disabled = true; btnRecord.classList.add('recording-active');
+            btnStop.disabled = false;
+            statusCreate.innerText = '🔴 Merekam... Bicara sekarang.';
+            statusCreate.style.color = 'var(--danger)';
+            audioPlayback.style.display = 'none';
+        } catch (e) { alert('Gagal akses mic: ' + e.message); }
+    }
+
+    function stopRecording() {
+        if (mediaRecorder) {
+            mediaRecorder.stop();
+            mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            btnRecord.disabled = false; btnRecord.classList.remove('recording-active');
+            btnStop.disabled = true;
+        }
+    }
+
+    function blobToBase64(blob) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result.split(',')[1]);
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    // --- LOGIKA KIRIM DATA (CREATE) ---
+    async function kirimData() {
+        if (!recordedBlob) return alert('Rekam suara dulu!');
+        const btnKirim = document.querySelector('button[onclick="kirimData()"]');
+        btnKirim.disabled = true; btnKirim.innerText = '⏳ Mengirim...';
+        
+        try {
+            const audioBase64 = await blobToBase64(recordedBlob);
+            const payload = {
+                nama: document.getElementById('nama').value,
+                judul: document.getElementById('judul').value,
+                teks: document.getElementById('teks').value,
+                refleksi: document.getElementById('refleksi').value, // <-- MENGIRIM PILIHAN REFLEKSI
+                audioBase64: audioBase64
+            };
+            const res = await fetch(`${GAS_URL}?apiKey=${API_KEY}`, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                statusCreate.innerText = '✅ Data berhasil diunggah!';
+                statusCreate.style.color = 'var(--success)';
+                ambilData(); // Refresh tabel
+            } else { throw new Error(result.message); }
+        } catch (e) {
+            statusCreate.innerText = '❌ Error: ' + e.message;
+            statusCreate.style.color = 'var(--danger)';
+        } finally {
+            btnKirim.disabled = false; btnKirim.innerText = '🚀 Kirim Data ke Database';
+        }
+    }
+
+    // --- LOGIKA AMBIL DATA (READ) ---
+    async function ambilData() {
+        const statusRead = document.getElementById('statusRead');
+        const tbody = document.getElementById('tabelData');
+        statusRead.innerText = '⏳ Sinkronisasi data...';
+        
+        try {
+            const res = await fetch(`${GAS_URL}?apiKey=${API_KEY}`);
+            const result = await res.json();
+            if (!result.success) throw new Error(result.message);
+
+            tbody.innerHTML = '';
+            if (result.data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 3rem; color: var(--text-muted);">Database Kosong.</td></tr>';
+            } else {
+                result.data.reverse().forEach(row => {
+                    const tr = document.createElement('tr');
+                    const dateStr = new Date(row.Timestamp).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+                    
+                    // Desain Badge untuk Refleksi
+                    const refleksiValue = row.Refleksi || '';
+                    const badgeClass = refleksiValue && refleksiValue !== '-' ? 'badge-refleksi' : 'badge-refleksi badge-empty';
+                    const badgeText = refleksiValue || '-';
+                    
+                    tr.innerHTML = `
+                        <td style="white-space: nowrap; font-size: 0.8rem; color: var(--text-muted);">${dateStr}</td>
+                        <td><strong style="color: #fff;">${row.Nama}</strong><br><span style="font-size:0.75rem; color:var(--accent);">${row['Judul Cerita']}</span></td>
+                        <td><div style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${row['Teks Cerita']}">${row['Teks Cerita']}</div></td>
+                        <td><span class="${badgeClass}">${badgeText}</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="playAudio('${row['File ID']}', '${row.Nama}')">▶️ Play</button>
+                        </td>
+                        <td><button class="btn btn-danger btn-sm" onclick="hapusData('${row['File ID']}')">Hapus</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+            statusRead.innerText = `✅ Tersinkronisasi: ${result.data.length} data.`;
+            statusRead.style.color = 'var(--success)';
+        } catch (e) {
+            statusRead.innerText = '❌ Gagal sinkronisasi: ' + e.message;
+            statusRead.style.color = 'var(--danger)';
+        }
+    }
+
+    // --- LOGIKA POPUP AUDIO ---
+    function playAudio(fileId, namaSiswa) {
+        const modal = document.getElementById('audioModal');
+        const iframe = document.getElementById('audioIframe');
+        const title = document.getElementById('modalTitle');
+        title.innerText = `🎙️ Audio: ${namaSiswa}`;
+        iframe.src = `https://drive.google.com/file/d/${fileId}/preview`;
+        modal.classList.add('show');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('audioModal');
+        const iframe = document.getElementById('audioIframe');
+        modal.classList.remove('show');
+        setTimeout(() => { iframe.src = ''; }, 300); 
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('audioModal');
+        if (event.target === modal) { closeModal(); }
+    }
+
+    // --- LOGIKA HAPUS DATA (DELETE) ---
+    async function hapusData(fileId) {
+        if (!confirm('Hapus data ini beserta audionya secara permanen?')) return;
+        document.getElementById('statusRead').innerText = '⏳ Menghapus data...';
+        try {
+            const res = await fetch(`${GAS_URL}?apiKey=${API_KEY}`, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'delete', fileId: fileId })
+            });
+            const result = await res.json();
+            if (result.success) { ambilData(); } 
+            else { alert('Gagal: ' + result.message); }
+        } catch (e) { alert('Error: ' + e.message); }
+    }
+
+    // Load data saat halaman dibuka
+    window.onload = () => { ambilData(); };
+</script>
 </body>
 </html>
