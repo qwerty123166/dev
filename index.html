@@ -23,15 +23,14 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-base); background-image: var(--bg-gradient); color: var(--text-main); line-height: 1.6; padding: 2rem 1rem; min-height: 100vh; }
         .container { max-width: 1200px; margin: 0 auto; }
-        header { margin-bottom: 3rem; text-align: center; animation: fadeInDown 0.8s ease; }
+        header { margin-bottom: 3rem; text-align: center; }
         header h1 { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #a78bfa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
         header p { color: var(--text-muted); font-size: 1.1rem; }
 
         .grid-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
         @media (min-width: 950px) { .grid-layout { grid-template-columns: 380px 1fr; } }
 
-        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease; }
-        .card:hover { transform: translateY(-2px); }
+        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); }
         .card h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; }
 
         .form-group { margin-bottom: 1.25rem; }
@@ -41,7 +40,7 @@
         input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); background: rgba(0, 0, 0, 0.4); }
         select option { background: #1e1e2f; color: white; }
 
-        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem; font-size: 0.95rem; font-weight: 600; border-radius: 12px; border: none; cursor: pointer; gap: 0.5rem; font-family: inherit; transition: all 0.3s; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem; font-size: 0.95rem; font-weight: 600; border-radius: 12px; border: none; cursor: pointer; gap: 0.5rem; font-family: inherit; transition: all 0.3s; text-decoration: none; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .btn-block { width: 100%; }
         .btn-primary { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 15px var(--primary-glow); }
@@ -61,24 +60,25 @@
 
         .table-responsive { overflow-x: auto; border-radius: 16px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); }
         table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-        th { background: rgba(255, 255, 255, 0.03); color: var(--text-muted); font-weight: 600; padding: 1rem; text-transform: uppercase; font-size: 0.75rem; border-bottom: 1px solid var(--card-border); }
+        th { background: rgba(255, 255, 255, 0.03); color: var(--text-muted); padding: 1rem; text-transform: uppercase; font-size: 0.75rem; border-bottom: 1px solid var(--card-border); }
         td { padding: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: middle; color: #cbd5e1; }
         tr:hover { background: rgba(255, 255, 255, 0.02); }
 
-        /* Badge Desain untuk Refleksi */
         .badge-refleksi { background: rgba(6, 182, 212, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(6, 182, 212, 0.3); display: inline-block; white-space: nowrap; }
         .badge-empty { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border-color: rgba(255, 255, 255, 0.1); }
 
-        /* Modal Audio */
+        /* ===== MODAL AUDIO BARU ===== */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
         .modal.show { display: flex; opacity: 1; }
-        .modal-content { background: rgba(20, 25, 40, 0.9); border: 1px solid var(--card-border); padding: 2rem; border-radius: 24px; width: 90%; max-width: 500px; }
+        .modal-content { background: rgba(20, 25, 40, 0.95); border: 1px solid var(--card-border); padding: 2rem; border-radius: 24px; width: 90%; max-width: 450px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); transform: scale(0.95); transition: transform 0.3s; }
+        .modal.show .modal-content { transform: scale(1); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
         .close-btn { font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); transition: color 0.2s; }
         .close-btn:hover { color: var(--danger); }
-        .modal-body iframe { width: 100%; height: 100px; border: none; border-radius: 12px; background: #000; }
-
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Style untuk Audio Player Native */
+        #modalAudioPlayer { width: 100%; margin-bottom: 1rem; border-radius: 8px; filter: invert(1) hue-rotate(180deg); }
+        .alert-box { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: #fca5a5; padding: 1rem; border-radius: 12px; text-align: center; font-size: 0.9rem; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
@@ -93,20 +93,10 @@
         <!-- KIRI: INPUT & RECORDER -->
         <div class="card">
             <h2>🎙️ Rekam & Kirim</h2>
-            <div class="form-group">
-                <label>Nama Siswa</label>
-                <input type="text" id="nama" value="Test Siswa" placeholder="Masukkan nama">
-            </div>
-            <div class="form-group">
-                <label>Judul Lagu</label>
-                <input type="text" id="judul" value="Jublak-Jublak Suweng" placeholder="Judul lagu">
-            </div>
-            <div class="form-group">
-                <label>Teks Cerita</label>
-                <textarea id="teks" rows="3" placeholder="Tulis cerita di sini...">Ini adalah teks uji coba.</textarea>
-            </div>
+            <div class="form-group"><label>Nama Siswa</label><input type="text" id="nama" value="Test Siswa"></div>
+            <div class="form-group"><label>Judul Lagu</label><input type="text" id="judul" value="Jublak-Jublak Suweng"></div>
+            <div class="form-group"><label>Teks Cerita</label><textarea id="teks" rows="3">Ini adalah teks uji coba.</textarea></div>
             
-            <!-- FITUR PILIHAN REFLEKSI -->
             <div class="form-group">
                 <label>Pilihan Refleksi (Emoji)</label>
                 <select id="refleksi">
@@ -141,14 +131,7 @@
             <div class="table-responsive">
                 <table>
                     <thead>
-                        <tr>
-                            <th>Waktu</th>
-                            <th>Siswa</th>
-                            <th>Cerita</th>
-                            <th>Refleksi</th>
-                            <th>Audio</th>
-                            <th>Aksi</th>
-                        </tr>
+                        <tr><th>Waktu</th><th>Siswa</th><th>Cerita</th><th>Refleksi</th><th>Audio</th><th>Aksi</th></tr>
                     </thead>
                     <tbody id="tabelData">
                         <tr><td colspan="6" style="text-align:center; padding: 3rem; color: var(--text-muted);">Menunggu koneksi data...</td></tr>
@@ -159,23 +142,31 @@
     </div>
 </div>
 
-<!-- MODAL POPUP AUDIO -->
+<!-- MODAL POPUP AUDIO (VERSI CROSS-DEVICE) -->
 <div id="audioModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3 id="modalTitle">Audio Siswa</h3>
+            <h3 id="modalTitle" style="color: white; font-size: 1.1rem;">Audio Siswa</h3>
             <span class="close-btn" onclick="closeModal()">&times;</span>
         </div>
         <div class="modal-body">
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">*Streaming aman via Google Drive.</p>
-            <iframe id="audioIframe" src="" allow="autoplay"></iframe>
+            <!-- Audio Native HTML5 -->
+            <audio id="modalAudioPlayer" controls preload="metadata"></audio>
+            
+            <!-- Pesan Fallback Jika Gagal (Error Mobile) -->
+            <div id="audioFallback" style="display: none;">
+                <div class="alert-box">
+                    Browser HP memblokir pemutaran langsung. Silakan buka melalui aplikasi Google Drive.
+                </div>
+                <a id="audioDriveLink" href="#" target="_blank" class="btn btn-secondary btn-block">📂 Buka di Google Drive</a>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
     // ==========================================
-    // KONFIGURASI (PASTIKAN URL & KEY BENAR)
+    // KONFIGURASI
     // ==========================================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp60rkEUVX94GTizBLXBWS_odCC0YFit3ZXj7x9T16fIzTVJ3iIxNd7e3O3wFgqOQPzg/exec'; 
     const API_KEY = 'unikama2026';
@@ -226,7 +217,6 @@
         });
     }
 
-    // --- LOGIKA KIRIM DATA (CREATE) ---
     async function kirimData() {
         if (!recordedBlob) return alert('Rekam suara dulu!');
         const btnKirim = document.querySelector('button[onclick="kirimData()"]');
@@ -238,7 +228,7 @@
                 nama: document.getElementById('nama').value,
                 judul: document.getElementById('judul').value,
                 teks: document.getElementById('teks').value,
-                refleksi: document.getElementById('refleksi').value, // <-- MENGIRIM PILIHAN REFLEKSI
+                refleksi: document.getElementById('refleksi').value,
                 audioBase64: audioBase64
             };
             const res = await fetch(`${GAS_URL}?apiKey=${API_KEY}`, {
@@ -249,7 +239,7 @@
             if (result.success) {
                 statusCreate.innerText = '✅ Data berhasil diunggah!';
                 statusCreate.style.color = 'var(--success)';
-                ambilData(); // Refresh tabel
+                ambilData();
             } else { throw new Error(result.message); }
         } catch (e) {
             statusCreate.innerText = '❌ Error: ' + e.message;
@@ -259,7 +249,6 @@
         }
     }
 
-    // --- LOGIKA AMBIL DATA (READ) ---
     async function ambilData() {
         const statusRead = document.getElementById('statusRead');
         const tbody = document.getElementById('tabelData');
@@ -278,7 +267,6 @@
                     const tr = document.createElement('tr');
                     const dateStr = new Date(row.Timestamp).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
                     
-                    // Desain Badge untuk Refleksi
                     const refleksiValue = row.Refleksi || '';
                     const badgeClass = refleksiValue && refleksiValue !== '-' ? 'badge-refleksi' : 'badge-refleksi badge-empty';
                     const badgeText = refleksiValue || '-';
@@ -304,21 +292,49 @@
         }
     }
 
-    // --- LOGIKA POPUP AUDIO ---
+    // --- LOGIKA POPUP AUDIO (CROSS-DEVICE AUTOFALLBACK) ---
     function playAudio(fileId, namaSiswa) {
         const modal = document.getElementById('audioModal');
-        const iframe = document.getElementById('audioIframe');
+        const player = document.getElementById('modalAudioPlayer');
         const title = document.getElementById('modalTitle');
+        const fallback = document.getElementById('audioFallback');
+        const driveLink = document.getElementById('audioDriveLink');
+        
         title.innerText = `🎙️ Audio: ${namaSiswa}`;
-        iframe.src = `https://drive.google.com/file/d/${fileId}/preview`;
+        
+        // Link Direct Download (Coba diputar langsung)
+        const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+        // Link Web View Google Drive (Untuk Fallback HP)
+        const webViewUrl = `https://drive.google.com/file/d/${fileId}/view?usp=sharing`;
+
+        player.src = directUrl;
+        driveLink.href = webViewUrl;
+        
+        // Tampilkan player, sembunyikan fallback
+        player.style.display = 'block';
+        fallback.style.display = 'none';
+
+        // JIKA AUDIO GAGAL DIMUAT DI HP, TAMPILKAN TOMBOL DRIVE
+        player.onerror = function() {
+            player.style.display = 'none';
+            fallback.style.display = 'block';
+        };
+
         modal.classList.add('show');
     }
 
     function closeModal() {
         const modal = document.getElementById('audioModal');
-        const iframe = document.getElementById('audioIframe');
+        const player = document.getElementById('modalAudioPlayer');
+        
         modal.classList.remove('show');
-        setTimeout(() => { iframe.src = ''; }, 300); 
+        
+        // Hentikan audio saat modal ditutup
+        setTimeout(() => { 
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+        }, 300); 
     }
 
     window.onclick = function(event) {
@@ -326,7 +342,6 @@
         if (event.target === modal) { closeModal(); }
     }
 
-    // --- LOGIKA HAPUS DATA (DELETE) ---
     async function hapusData(fileId) {
         if (!confirm('Hapus data ini beserta audionya secara permanen?')) return;
         document.getElementById('statusRead').innerText = '⏳ Menghapus data...';
@@ -341,7 +356,6 @@
         } catch (e) { alert('Error: ' + e.message); }
     }
 
-    // Load data saat halaman dibuka
     window.onload = () => { ambilData(); };
 </script>
 </body>
